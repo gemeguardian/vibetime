@@ -1,58 +1,118 @@
-<h1 align="center"><img src="docs/readme/mark.svg" width="28" height="28" alt=""> VibeTime</h1>
-
-<p align="center">Смотри, сколько времени и токенов ИИ-агенты тратят на каждый проект.</p>
+<h1 align="center">
+  <a href="https://vibetime.cyou/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/site-mark-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/readme/site-mark-light.svg">
+    <img src="docs/readme/site-mark-light.svg" width="25" height="25" alt="">
+  </picture> VibeTime
+  </a>
+</h1>
 
 <p align="center">
-  <a href="https://vibetime.cyou/#install"><strong>Подключить агентов</strong></a> ·
-  <a href="#пример-отчёта">Пример отчёта</a> ·
-  <a href="#свой-сервер">Свой сервер</a>
+  <a href="#подключи-агентов">Установка</a> ·
+  <a href="#неделя-в-цифрах">Отчёт</a> ·
+  <a href="#agents">Агенты</a> ·
+  <a href="#частые-вопросы">FAQ</a>
 </p>
 
-![Claude Code работает с 10:00 до 10:10, Codex с 10:05 до 10:15. Пять минут они работают одновременно. Итого 15 минут.](docs/readme/timeline.svg)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/site-title-dark.webp">
+    <source media="(prefers-color-scheme: light)" srcset="docs/readme/site-title-light.webp">
+    <img src="docs/readme/site-title-light.webp" width="840" alt="Сколько работают твои ИИ-агенты?">
+  </picture>
+</p>
 
-**15 минут, а не 20.** Claude Code пишет тесты, а Codex исправляет баг. Пять минут они работают одновременно, и VibeTime [учитывает эти минуты один раз](docs/REFERENCE.md#как-считается-время). Пока оба ждут следующего запроса, счётчик стоит.
+<p align="center">VibeTime автоматически считает время и токены по каждому проекту.</p>
+<p align="center"><a href="https://vibetime.cyou/dashboard"><strong>Попробовать →</strong></a></p>
 
-## Быстрый старт
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/site-hero-dark.webp">
+    <source media="(prefers-color-scheme: light)" srcset="docs/readme/site-hero-light.webp">
+    <img src="docs/readme/site-hero-light.webp" width="840" alt="Пример за день: 4 ч 38 мин, 189 600 токенов.">
+  </picture>
+</p>
 
-Подключи к [vibetime.cyou](https://vibetime.cyou) Claude Code, Codex CLI, Cursor, Gemini CLI, GitHub Copilot или [другой инструмент](docs/REFERENCE.md#интеграции).
+<a name="быстрый-старт"></a>
 
-**Linux и macOS** · [Посмотреть скрипт](https://vibetime.cyou/install.sh)
+## Подключи агентов
+
+Выполни команду в терминале, войди в аккаунт и выбери, каких агентов отслеживать.
+
+**Linux / macOS**
 
 ```sh
 curl -fsSL https://vibetime.cyou/install.sh | sh
 ```
 
-**Windows · PowerShell** · [Посмотреть скрипт](https://vibetime.cyou/install.ps1)
+**Windows · PowerShell**
 
 ```powershell
 irm https://vibetime.cyou/install.ps1 | iex
 ```
 
-1. Войди через GitHub. Сверь код в браузере с кодом в терминале и подтверди вход.
+[Скрипт для Linux и macOS](https://vibetime.cyou/install.sh) · [Скрипт для Windows](https://vibetime.cyou/install.ps1) · [Код для установки без браузера](https://vibetime.cyou/account)
+
+1. Войди через GitHub и подтверди код из терминала в браузере.
 2. Оставь отмеченными нужных агентов, нажми <kbd>Enter</kbd> и перезапусти их. В Codex CLI подтверди хуки через `/hooks`.
-3. Дай агенту задачу. Когда он закончит, открой [отчёт за сегодня](https://vibetime.cyou/dashboard?range=today) или выполни `vibetime today`.
+3. После первой задачи открой [отчёт за сегодня](https://vibetime.cyou/dashboard?range=today) или выполни `vibetime today`. Если данных нет, проверь подключение: `vibetime status`.
 
-Если отчёт пуст, проверь подключение командой `vibetime status`. Чтобы изменить выбор агентов, запусти [`vibetime setup`](docs/REFERENCE.md#установка-клиента).
+В заголовок сессии может попасть начало запроса. [Как отключить отправку заголовков и команд](docs/REFERENCE.md#приватность)
 
-### Какие данные уходят на сервер
+## Неделя в цифрах
 
-Клиент отправляет [события](client/event.go). В них нет отдельных полей для содержимого файлов, диффов и ответов модели. Но в событие могут попасть пути к файлам, имя компьютера, ветка Git, команда терминала и заголовок сессии. В команде может быть код, а в заголовке **до 80 символов первого запроса**.
+Смотри, когда работали агенты и сколько токенов потратили. Нажми на проект в «Обзоре», чтобы увидеть его сессии, или открой «Аналитику», чтобы посмотреть состав токенов.
 
-До первой задачи можно [настроить приватность](docs/REFERENCE.md#приватность): `no_commands` и `no_titles` отключают отправку команд и заголовков, а `hide_file_names` маскирует имена файлов. Пути к проектам и рабочим каталогам останутся видны.
+![Дашборд VibeTime на демоданных: 17 ч 4 мин за неделю, 543 тысячи токенов, активность по часам и разбивка по проектам и агентам](docs/dashboard.png)
 
-## Пример отчёта
+*В этой демо-неделе: 17 ч 4 мин работы и 543 тысячи токенов. Самый активный день — четверг, 5 ч 20 мин.*
 
-На скриншоте показаны демоданные. За неделю агенты работали **17 ч 4 мин**, из них **11 ч 28 мин** над проектом `atlas`. Какие задачи заняли больше всего времени?
+[Открыть интерактивный пример →](https://vibetime.cyou/#preview)
 
-![Недельный отчёт VibeTime на демоданных: активность по часам, 543 тысячи токенов, 14 сессий и разбивка времени по проектам и агентам](docs/dashboard.png)
+<a name="agents"></a>
 
-В [своём отчёте за неделю](https://vibetime.cyou/dashboard?range=last_7_days) нажми на проект в «Обзоре». Откроются только его сессии. Выбери «По времени работы» и раскрой первую: увидишь, какая модель работала и сколько раз она вызывала инструменты.
+## 80+ агентов
 
-В «Аналитике» видно, сколько токенов ушло на вход, выход, рассуждения и работу с кэшем. Расход учитывается только для [агентов, которые передают эти данные](docs/REFERENCE.md#интеграции).
+Claude Code · Codex CLI · Cursor · Gemini CLI · Copilot CLI · OpenCode
+
+[Найти своего агента →](https://vibetime.cyou/#agents) · [Что собирает каждая интеграция](docs/REFERENCE.md#интеграции)
+
+## Частые вопросы
+
+<details>
+<summary>Как считается время?</summary>
+
+Если два агента работали по 10 минут, из них 5 минут одновременно, в отчёте будет **15 минут**. Чтение ответа и пауза до следующего запроса не считаются. [Правила расчёта →](docs/REFERENCE.md#как-считается-время)
+
+</details>
+
+<details>
+<summary>Что именно уходит на сервер?</summary>
+
+Клиент отправляет [события](client/event.go). В них нет отдельных полей для содержимого файлов, диффов и ответов модели. Но в событии могут быть пути, имя машины, ветка Git, команда терминала и заголовок сессии. В команду может попасть фрагмент кода. Заголовок может содержать до 80 символов первого запроса.
+
+До первой задачи можно [настроить приватность](docs/REFERENCE.md#приватность): `no_commands` и `no_titles` убирают команды и заголовки, `hide_file_names` маскирует большинство имён файлов, но сохраняет некоторые, например `Dockerfile`. Пути к проектам и рабочим каталогам остаются.
+
+</details>
+
+<details>
+<summary>Почему не видно токенов?</summary>
+
+Расход токенов виден только для [интеграций, которые передают эти данные](docs/REFERENCE.md#интеграции).
+
+</details>
+
+<details>
+<summary>Моего агента нет в списке</summary>
+
+Для MCP-клиента выполни `vibetime mcp-config`. Локальный MCP видит сессию и изменения файлов в проекте, но не отличает правки агента от ручных. Для своего инструмента можно [отправлять события через API](docs/REFERENCE.md#api).
+
+</details>
 
 ## Свой сервер
 
-Нужен **Python 3.11+**. Сайт уже собран, базу SQLite сервер создаст при запуске. В Linux или macOS выполни из корня репозитория:
+Нужен **Python 3.11+**. Сайт уже собран. Сервер создаст базу SQLite при запуске. Выполни из корня репозитория в Linux или macOS:
 
 ```sh
 python3 -m venv .venv
@@ -62,20 +122,23 @@ cp -n config.example.toml config.toml
 vibetime-server --config config.toml serve
 ```
 
-Открой [локальный сайт](http://127.0.0.1:8777) или [документацию API](http://127.0.0.1:8777/docs). Для входа в дашборд настрой [GitHub OAuth](docs/REFERENCE.md#аккаунты).
+[Локальный сайт](http://127.0.0.1:8777) · [GitHub OAuth для дашборда](docs/REFERENCE.md#аккаунты) · [nginx и systemd](deploy/README.md)
 
-### Подключить клиент без GitHub
+<details>
+<summary>Подключить клиент без GitHub</summary>
 
-Во втором терминале из корня репозитория собери клиент и получи команду установки. Для сборки нужны **Go 1.22+** и `sha256sum`.
+Открой второй терминал в корне репозитория. Для сборки нужны Go 1.22+ и `sha256sum`.
 
 ```sh
 ./client/build.sh
 .venv/bin/vibetime-server --config config.toml install-command
 ```
 
-Выполни команду для своей ОС. Она содержит одноразовый код, который действует час. Не публикуй его.
+По умолчанию команда работает на том же компьютере, где запущен сервер. Для другой машины сначала [настрой HTTPS](deploy/README.md) и укажи `server.public_url`. Код одноразовый и действует час. Не публикуй его.
+
+</details>
 
 ---
 
-[Справочник](docs/REFERENCE.md) · [Команды клиента](docs/REFERENCE.md#команды-клиента) · [API](docs/REFERENCE.md#api) · [MCP](docs/REFERENCE.md#удалённый-mcp)<br>
-[Настройки сервера](config.example.toml) · [nginx и systemd](deploy/README.md) · [Разработка](docs/REFERENCE.md#разработка) · [Сторонние компоненты](THIRD_PARTY_NOTICES.md)
+[vibetime.cyou](https://vibetime.cyou) · [Справочник](docs/REFERENCE.md) · [Команды клиента](docs/REFERENCE.md#команды-клиента) · [API](docs/REFERENCE.md#api) · [Удалённый MCP](docs/REFERENCE.md#удалённый-mcp)<br>
+[Конфиг сервера](config.example.toml) · [Разработка](docs/REFERENCE.md#разработка) · [Сторонние компоненты](THIRD_PARTY_NOTICES.md)
