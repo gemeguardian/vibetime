@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title desc" xml:lang="ru">
+  <title id="title">Два агента, 15 минут работы</title>
+  <desc id="desc">Claude Code работает с 10:00 до 10:10, а Codex с 10:05 до 10:15. Пять минут совместной работы учтены один раз.</desc>
+  <defs>
+    <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M-3 3 3-3 M0 12 12 0 M9 15 15 9" fill="none" stroke="#abadff" stroke-opacity=".17" stroke-width="2"/>
+    </pattern>
+    <path id="ticks" d="M0 0v13 M54.4 0v6 M108.8 0v6 M163.2 0v6 M217.6 0v6"/>
+  </defs>
+  <rect width="960" height="360" rx="24" fill="#101113"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <g text-anchor="middle" fill="#d5d6e2" font-size="30">
+      <text x="72" y="46">10:00</text>
+      <text x="344" y="46">10:05</text>
+      <text x="616" y="46">10:10</text>
+      <text x="888" y="46">10:15</text>
+    </g>
+    <g stroke="#777b91" stroke-width="2" transform="translate(72 60)">
+      <use href="#ticks"/>
+      <use href="#ticks" x="272"/>
+      <use href="#ticks" x="544"/>
+      <path d="M816 0v13"/>
+    </g>
+    <path d="M72 76V302 M888 76V302" stroke="#414454" stroke-width="1.5" stroke-dasharray="4 6"/>
+
+    <!-- Совпадающие пять минут. -->
+    <rect x="344" y="76" width="272" height="186" fill="#252542"/>
+    <rect x="344" y="76" width="272" height="186" fill="url(#hatch)"/>
+    <path d="M344 76V262 M616 76V262" stroke="#abadff" stroke-width="2" opacity=".6"/>
+    <rect x="72" y="86" width="544" height="58" rx="12" fill="#eeac89"/>
+    <rect x="344" y="194" width="544" height="58" rx="12" fill="#79baf3"/>
+    <g font-size="30" font-weight="700">
+      <g fill="#3b2117">
+        <text x="95" y="126">Claude Code</text>
+        <text x="593" y="126" text-anchor="end">10 мин</text>
+      </g>
+      <g fill="#10263a">
+        <text x="367" y="234">Codex</text>
+        <text x="865" y="234" text-anchor="end">10 мин</text>
+      </g>
+    </g>
+    <text x="480" y="180" fill="#f2f1ff" font-size="30" font-weight="700" text-anchor="middle">5 мин вместе</text>
+
+    <!-- Итоговый интервал: 10:00–10:15. -->
+    <path d="M72 291v22 M72 302H352 M608 302H888 M888 291v22" fill="none" stroke="#abadff" stroke-width="3"/>
+    <text x="480" y="322" text-anchor="middle" font-size="58" font-weight="700" fill="#f4f5f9">15 <tspan fill="#abadff" font-size="48">мин</tspan></text>
+  </g>
+</svg>
