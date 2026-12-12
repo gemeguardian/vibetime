@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-en="Account · vibetime">Аккаунт · vibetime</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#121412">
+  <link rel="icon" href="/assets/favicon.svg?v=__V__" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=__V__">
+  <link rel="preload" href="/assets/fonts/RobotoFlex-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/RobotoFlex-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/tokens.css?v=__V__">
+  <link rel="stylesheet" href="/assets/site.css?v=__V__">
+  <link rel="stylesheet" href="/assets/dashboard.css?v=__V__">
+  <link rel="stylesheet" href="/assets/account.css?v=__V__">
+  <script>try{var t=localStorage.getItem("vt-theme")||"auto";if(t==="auto")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t}catch(e){}</script>
+  <script type="module" src="/assets/account.js?v=__V__"></script>
+</head>
+<body>
+<header class="nav topbar">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="vibetime"><span class="logo" data-logo></span><span class="bn">vibetime</span></a>
+    <div class="right">
+      <a class="btn btn-ghost btn-icon" href="/dashboard" data-tip="Дашборд" aria-label="Дашборд" data-en-data-tip="Dashboard" data-en-aria-label="Dashboard" data-i="layout-dashboard"></a>
+      <button class="btn btn-ghost btn-icon lang-btn" data-lang-toggle></button>
+      <button class="btn btn-ghost btn-icon" data-theme-toggle></button>
+    </div>
+  </div>
+</header>
+<main id="app" class="wrap account-page"></main>
+</body>
+</html>

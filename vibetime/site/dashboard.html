@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-en="Dashboard · vibetime">Дашборд · vibetime</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#101113">
+  <link rel="icon" href="/assets/favicon.svg?v=__V__" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=__V__">
+  <link rel="preload" href="/assets/fonts/RobotoFlex-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/RobotoFlex-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/tokens.css?v=__V__">
+  <link rel="stylesheet" href="/assets/site.css?v=__V__">
+  <link rel="stylesheet" href="/assets/dashboard.css?v=__V__">
+  <link rel="stylesheet" href="/assets/account.css?v=__V__">
+  <script>try{var t=localStorage.getItem("vt-theme")||"auto";if(t==="auto")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t}catch(e){}</script>
+  <script type="module" src="/assets/dashboard.js?v=__V__"></script>
+</head>
+<body class="dp-app">
+<header class="nav topbar">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="vibetime"><span class="logo" data-logo></span><span class="bn">vibetime</span></a>
+    <div class="tabs" id="ranges" role="tablist" aria-label="Период" data-en-aria-label="Date range" hidden>
+      <button role="tab" aria-controls="app" data-value="today" aria-selected="false"><span class="rl" data-en="Today">Сегодня</span><span class="rs" data-en="Day">День</span></button>
+      <button role="tab" aria-controls="app" data-value="last_7_days" aria-selected="true"><span class="rl" data-en="Week">Неделя</span><span class="rs" data-en="7 d">7 д</span></button>
+      <button role="tab" aria-controls="app" data-value="last_30_days" aria-selected="false"><span class="rl" data-en="Month">Месяц</span><span class="rs" data-en="30 d">30 д</span></button>
+      <button role="tab" aria-controls="app" data-value="last_year" aria-selected="false"><span class="rl" data-en="Year">Год</span><span class="rs" data-en="Year">Год</span></button>
+      <button role="tab" aria-controls="app" data-value="all_time" aria-selected="false"><span class="rl" data-en="All time">Всё время</span><span class="rs" data-en="All">Всё</span></button>
+    </div>
+    <div class="right">
+      <button class="btn btn-ghost btn-icon" id="refresh" data-tip="Обновить" aria-label="Обновить" data-en-data-tip="Refresh" data-en-aria-label="Refresh" data-i="refresh-cw" hidden></button>
+      <button class="btn btn-ghost btn-icon lang-btn" data-lang-toggle></button>
+      <button class="btn btn-ghost btn-icon" data-theme-toggle></button>
+      <a class="btn btn-ghost btn-icon me-btn" id="account" href="/account" data-tip="Аккаунт и устройства" aria-label="Аккаунт" data-en-data-tip="Account and devices" data-en-aria-label="Account" hidden></a>
+    </div>
+  </div>
+</header>
+<div id="dash-message" class="wrap dash-message" role="status" hidden></div>
+<main id="app" class="wrap dash" aria-labelledby="dash-title" aria-busy="true"></main>
+<dialog id="goal-dialog" class="goal-dialog" aria-labelledby="goal-title">
+  <h2 id="goal-title" data-en="Daily goal">Цель на день</h2>
+  <p data-en="Choose your target for active agent time. Saved on this device.">Сколько времени в день должны работать агенты? Выбор сохранится на этом устройстве.</p>
+  <div class="goal-options"></div>
+  <button type="button" class="btn btn-ghost" data-close-goal data-en="Cancel">Отмена</button>
+</dialog>
+</body>
+</html>

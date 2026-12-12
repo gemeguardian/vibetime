@@ -1,0 +1,22 @@
+[Unit]
+Description=vibetime - WakaTime for vibecoders (API)
+After=network.target
+
+[Service]
+Type=simple
+User=vibetime
+Group=vibetime
+UMask=0077
+WorkingDirectory=/opt/vibetime
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/vibetime/.venv/bin/vibetime-server serve
+# with [server] workers > 1: replaces the worker processes one by one (new code, no dropped requests)
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=5
+MemoryMax=2G
+# every request socket and user database is a file descriptor; the default 1024 is not enough
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,51 @@
+# vibetime server configuration. Every key is optional; defaults are shown.
+
+[server]
+host = "127.0.0.1"
+port = 8777
+# workers = 1              # server processes, e.g. one per CPU core; `systemctl reload` replaces them one by one
+# access_log = true        # a log line per request (behind nginx its access log is enough)
+# api_key = ""            # empty -> auto-generated and stored in data/api_key
+# public_url = "https://vibe.example.com"  # used in /install.sh; default: the request's Host
+public_endpoints = false  # true -> GET stats endpoints work without a key (for a public site)
+cors_origins = []         # e.g. ["https://vibetime.example.com"]
+
+[storage]
+# database = "data/vibetime.db"
+# auth_database = "data/auth.db"   # accounts, default: auth.db beside the activity database
+# dist_dir = "dist"   # client builds served at /download/<os>/<arch>
+
+[tracking]
+timezone = "Europe/Moscow"
+timeout_minutes = 15          # inside an AI turn a pause up to this long counts fully; longer: a break (0)
+ai_gap_minutes = 5            # the same between tool calls reported without prompts / turn ends (MCP chats)
+generation_tick_seconds = 120 # heartbeat density inside long agent turns
+max_turn_minutes = 30         # longer turns are not filled in (e.g. waiting for a permission)
+max_event_age_days = 30       # older events are skipped on ingest (the client queue keeps 30 days); 0: off
+ignore_agents = []            # agent ids dropped on ingest, e.g. ["vscode"]
+
+[limits]                      # per account, all machines together; over budget: 429 + Retry-After,
+# requests_per_minute = 300   # the client keeps the events queued and resends them later (0: off)
+# events_per_hour = 50000
+# events_per_day = 200000
+
+[agents]
+# dir = "data/agents"  # private agents (default: <data>/agents): <id>.toml + optional <id>.svg
+
+[agents.labels]          # display names for agents not built into vibetime
+# my-agent = "My Agent"
+
+[projects]
+pterodactyl_names = true  # /var/lib/pterodactyl/<uuid> -> server name from the panel DB
+ignore = []               # project names or root paths excluded from all stats
+
+[projects.aliases]
+# "/home/example/work/demo" = "Demo"
+
+[auth]                    # accounts: sign in with GitHub (see README)
+# github_client_id = ""
+# github_client_secret = "" # or env VIBETIME_GITHUB_CLIENT_SECRET
+# owner = ""              # GitHub login that becomes the owner (user #1, the original database)
+# signup = "allowlist"    # allowlist | open | closed
+# allow = []              # GitHub logins allowed to sign up with "allowlist"
+# legacy_key = true       # the server api_key keeps working as the owner's key

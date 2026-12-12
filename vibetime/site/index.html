@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-en="vibetime · Time tracking for AI coding agents">vibetime · Учёт времени ИИ-агентов</title>
+  <meta name="description" data-en-content="Track active coding time and token use across AI agents and projects, without counting parallel sessions twice." content="Сколько времени и токенов тратят ИИ-агенты на каждый проект. Параллельные сессии учитываются один раз.">
+  <meta property="og:title" data-en-content="vibetime · Time tracking for AI coding agents" content="vibetime · Учёт времени ИИ-агентов">
+  <meta property="og:description" data-en-content="See where your agents spend time and tokens, project by project." content="Статистика времени и токенов по агентам и проектам.">
+  <meta name="theme-color" content="#101113">
+  <link rel="icon" href="/assets/favicon.svg?v=__V__" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=__V__">
+  <link rel="preload" href="/assets/fonts/RobotoFlex-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/RobotoFlex-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/tokens.css?v=__V__">
+  <link rel="stylesheet" href="/assets/site.css?v=__V__">
+  <link rel="stylesheet" href="/assets/landing.css?v=__V__">
+  <script>try{var t=localStorage.getItem("vt-theme")||"auto";if(t==="auto")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t}catch(e){}</script>
+  <script type="module" src="/assets/landing.js?v=__V__"></script>
+</head>
+<body class="landing">
+<a class="skip-link" href="#main" data-en="Skip to content">Перейти к содержимому</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="vibetime"><span class="logo" data-logo></span>vibetime</a>
+    <nav class="nav-links" id="main-nav" aria-label="Главное меню" data-en-aria-label="Main navigation">
+      <a href="#install" data-en="Install">Установка</a>
+      <a href="#features" data-en="Sample report">Пример отчёта</a>
+      <a href="#agents" data-en="Agents">Агенты</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="right">
+      <button type="button" class="btn btn-ghost btn-icon lang-btn" data-lang-toggle></button>
+      <button type="button" class="btn btn-ghost btn-icon" data-theme-toggle></button>
+      <button type="button" class="btn btn-ghost btn-icon menu-toggle" id="menu-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Открыть меню" data-en-aria-label="Open menu" hidden>
+        <span class="menu-open-icon" data-i="menu"></span><span class="menu-close-icon" data-i="close"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <section class="cover" aria-labelledby="hero-title">
+    <div class="intro">
+      <h1 id="hero-title"><span data-en="How long do your">Сколько работают</span> <span data-en="AI agents run?">твои ИИ-агенты?</span></h1>
+      <p class="lead" data-en="VibeTime automatically tracks time and tokens for each project.">VibeTime автоматически считает время и токены по каждому проекту.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary preview-link" href="/dashboard"><span data-en="Try VibeTime">Попробовать</span>
+          <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+    <figure class="signal">
+      <!-- Thursday from sampleWeek: 278 minutes and 189,600 tokens. -->
+      <time class="sr-only" datetime="PT4H38M" data-en="4 hours 38 minutes">4 часа 38 минут</time>
+      <div class="duration" aria-hidden="true">
+        <svg viewBox="0 -0.5 9 12" aria-hidden="true">
+          <path d="M5 0H7 M4 1H7 M3 2H7 M2 3H4 M5 3H7 M1 4H3 M5 4H7 M1 5H3 M5 5H7
+                   M0 6H2 M5 6H7 M0 7H9 M0 8H9 M5 9H7 M5 10H7 M5 11H7"/>
+        </svg>
+        <span data-en="h">ч</span>
+        <svg viewBox="0 -0.5 9 12" aria-hidden="true">
+          <path d="M2 0H7 M1 1H8 M0 2H3 M6 2H9 M0 3H2 M7 3H9 M6 4H9 M3 5H8
+                   M3 6H8 M6 7H9 M0 8H2 M7 8H9 M0 9H3 M6 9H9 M1 10H8 M2 11H7"/>
+        </svg>
+        <svg viewBox="0 -0.5 9 12" aria-hidden="true">
+          <path d="M2 0H7 M1 1H8 M0 2H3 M6 2H9 M0 3H2 M7 3H9 M1 4H3 M6 4H8 M2 5H7
+                   M2 6H7 M1 7H3 M6 7H8 M0 8H2 M7 8H9 M0 9H3 M6 9H9 M1 10H8 M2 11H7"/>
+        </svg>
+        <span data-en="min">мин</span>
+      </div>
+      <figcaption>
+        <span data-en="Sample day">Пример за день</span>
+        <i aria-hidden="true"></i>
+        <span><strong data-en="189,600">189 600</strong> <span data-en="tokens">токенов</span></span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="section split" id="install" aria-labelledby="install-title">
+    <div>
+      <h2 class="h2" id="install-title" data-en="Connect your agents">Подключи агентов</h2>
+      <p data-en="Run one command in &lt;span id=&quot;shell-name&quot;&gt;your terminal&lt;/span&gt;, sign in and choose which agents to track.">Выполни команду в <span id="shell-name">терминале</span>, войди в аккаунт и выбери, каких агентов отслеживать.</p>
+      <p class="privacy"><span data-i="shield-check"></span><span data-en="File contents aren’t uploaded. &lt;a href=&quot;#privacy-help&quot;&gt;What gets sent?&lt;/a&gt;">Содержимое файлов не отправляется. <a href="#privacy-help">Какие данные уходят?</a></span></p>
+    </div>
+    <div class="get">
+      <div class="os-tabs" role="group" aria-label="Операционная система" data-en-aria-label="Operating system">
+        <button type="button" aria-pressed="true" data-value="unix">Linux / macOS</button>
+        <button type="button" aria-pressed="false" data-value="windows">Windows</button>
+      </div>
+      <div class="cmd">
+        <code><span class="ps" aria-hidden="true">$</span><span data-cmd></span></code>
+        <button type="button" class="btn btn-ghost btn-icon copy-btn" data-copy data-en-aria-label="Copy install command" aria-label="Скопировать команду установки"></button>
+      </div>
+      <p class="small-note"><a id="install-source" href="/install.sh" data-en="View script">Посмотреть скрипт</a> · <a href="/account" data-en="One-time code for browserless setup">Код для установки без браузера</a></p>
+    </div>
+  </section>
+
+  <section class="section split report" id="features" aria-labelledby="report-title">
+    <div>
+      <h2 class="h2" id="report-title" data-en="A week at a glance">Неделя в цифрах</h2>
+      <p data-en="See when your agents worked and how many tokens they used. Overlapping time counts only once.">Смотри, когда работали агенты и сколько токенов потратили. Время параллельной работы учитывается один раз.</p>
+    </div>
+    <figure id="preview" aria-labelledby="preview-title">
+      <figcaption>
+        <span id="preview-title" data-en="Sample week">Пример недели</span>
+        <div class="metric-tabs" role="group" data-active="time" aria-label="Показатель" data-en-aria-label="Metric">
+          <button type="button" data-metric="time" aria-pressed="true" data-en="Time">Время</button>
+          <button type="button" data-metric="tokens" aria-pressed="false" data-en="Tokens">Токены</button>
+        </div>
+      </figcaption>
+      <div class="readout" aria-live="polite" aria-atomic="true">
+        <strong id="duration"></strong>
+        <span id="weekday"></span>
+      </div>
+      <div id="days" class="chooser" role="group" aria-label="Выбрать день" data-en-aria-label="Select a day"></div>
+      <div class="day-detail">
+        <span id="day-agent"></span>
+        <span id="day-tokens"></span>
+      </div>
+    </figure>
+  </section>
+
+  <section class="section" id="agents" aria-labelledby="agents-title">
+    <div class="directory">
+      <h2 class="h2" id="agents-title"><span data-agents-count>80+</span> <span data-en="supported agents">агентов</span></h2>
+      <label class="find">
+        <span class="sr-only" data-en="Search agents">Поиск агентов</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="6.5"/><path d="M15 15L21 21"/></svg>
+        <input type="search" id="agent-query" placeholder="Найти агента" data-en-placeholder="Search agents" autocomplete="off" aria-controls="ag-grid" spellcheck="false">
+      </label>
+    </div>
+    <ul class="ag-grid" id="ag-grid"></ul>
+    <p id="agent-status" role="status" hidden></p>
+    <button type="button" class="btn btn-outline" id="ag-more" aria-expanded="false" aria-controls="ag-grid"><span data-i="chevron-down"></span><span></span></button>
+  </section>
+
+  <section class="section split" id="faq" aria-labelledby="faq-title">
+    <h2 class="h2" id="faq-title" data-en="FAQ">Частые вопросы</h2>
+    <div class="faq">
+      <details id="privacy-help">
+        <summary data-en="What exactly is sent to the server?&lt;span data-i=&quot;plus&quot;&gt;&lt;/span&gt;">Что именно уходит на сервер?<span data-i="plus"></span></summary>
+        <p data-en="Only metadata: event times, agent, model, project, language, file path, tool name, commands, tokens and a short session title. File contents, diffs and model replies aren’t uploaded. File names, commands and titles can be turned off in the client config.">Только метаданные: время событий, агент, модель, проект, язык, путь к файлу, имя инструмента, команды, токены и короткое название сессии. Содержимое файлов, диффы и ответы модели не отправляются. Имена файлов, команды и заголовки можно выключить в конфиге клиента.</p>
+      </details>
+      <details>
+        <summary data-en="How is time counted?&lt;span data-i=&quot;plus&quot;&gt;&lt;/span&gt;">Как считается время?<span data-i="plus"></span></summary>
+        <p data-en="Only while the AI works: from your prompt to the end of the reply, with all tool calls and edits. An idle agent, reading the reply and typing the next prompt do not count. If there is no activity inside an AI reply for more than 15 minutes, that time does not count. Parallel sessions never add up.">Только пока работает ИИ: от твоего промпта до конца ответа, со всеми вызовами инструментов и правками. Открытый агент без запросов, чтение ответа и набор следующего промпта не считаются. Если внутри ответа ИИ нет активности больше 15 минут, это время не считается. Параллельные сессии никогда не складываются.</p>
+      </details>
+      <details>
+        <summary data-en="Will it slow the agent down?&lt;span data-i=&quot;plus&quot;&gt;&lt;/span&gt;">Замедлит ли это агента?<span data-i="plus"></span></summary>
+        <p data-en="No. A hook appends a line to a local queue in milliseconds, sending happens in the background. If the server is down, events wait.">Нет. Хук дописывает строчку в локальную очередь за миллисекунды, отправка идёт в фоне. Если сервер недоступен, события подождут.</p>
+      </details>
+      <details id="mcp-help">
+        <summary data-en="My agent is not on the list&lt;span data-i=&quot;plus&quot;&gt;&lt;/span&gt;">Мой агент не в списке<span data-i="plus"></span></summary>
+        <p data-en="If it speaks MCP, connect &lt;code&gt;vibetime mcp&lt;/code&gt; (&lt;code&gt;vibetime mcp-config&lt;/code&gt; prints the JSON). Or send events via &lt;code&gt;POST /api/v1/events&lt;/code&gt; or &lt;code&gt;vibetime ingest&lt;/code&gt;.">Если он умеет MCP — подключи <code>vibetime mcp</code> (готовый JSON печатает <code>vibetime mcp-config</code>). Или отправляй события через <code>POST /api/v1/events</code> или <code>vibetime ingest</code>.</p>
+      </details>
+      <details>
+        <summary data-en="Is there an API?&lt;span data-i=&quot;plus&quot;&gt;&lt;/span&gt;">Есть API?<span data-i="plus"></span></summary>
+        <p data-en="Yes, WakaTime-style: summaries, durations, sessions, calendar, streaks and an SVG badge for your README. Docs: &lt;a href=&quot;/docs&quot;&gt;/docs&lt;/a&gt;.">Да, в стиле WakaTime: сводки, длительности, сессии, календарь, стрики и SVG-бейдж для README. Документация — на <a href="/docs">/docs</a>.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <a class="brand" href="/">vibetime</a>
+    <span id="version"></span>
+    <nav aria-label="Дополнительные ссылки" data-en-aria-label="Footer">
+      <a href="/dashboard" data-en="Dashboard">Дашборд</a>
+      <a href="/docs">API</a>
+      <a href="/install.sh">install.sh</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
