@@ -72,7 +72,7 @@ def create_app(cfg: Config | None = None) -> FastAPI:
     st.limiter, st.flags = IngestLimiter(cfg), FlagCache()
 
     app = FastAPI(
-        title="vibetime",
+        title="vibetime", docs_url=None,
         version=__version__,
         description=(
             "WakaTime for vibecoders: how much time you spend coding *with AI agents*.\n\n"
@@ -106,6 +106,51 @@ def create_app(cfg: Config | None = None) -> FastAPI:
         return schema
 
     app.openapi = openapi
+    from fastapi.openapi.docs import get_swagger_ui_html, get_swagger_ui_oauth2_redirect_html
+    from html import escape
+
+    origin = (cfg.public_url or "").rstrip("/")
+
+    @app.get("/robots.txt", include_in_schema=False)
+    def robots():
+        sitemap_url = f"Sitemap: {origin}/sitemap.xml\n" if origin else ""
+        return PlainTextResponse("User-agent: *\nAllow: /\n" + sitemap_url)
+
+    @app.get("/sitemap.xml", include_in_schema=False)
+    def sitemap(request: Request):
+        base = escape(origin or gate.base_url(request).rstrip("/"))
+        urls = "".join(f"<url><loc>{base}{path}</loc></url>" for path in ("/", "/docs"))
+        return Response(f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>',
+                        media_type="application/xml")
+
+    @app.get("/docs/oauth2-redirect", include_in_schema=False)
+    def oauth_redirect():
+        return get_swagger_ui_oauth2_redirect_html()
+
+    @app.get("/docs", include_in_schema=False)
+    def docs(request: Request):
+        root = request.scope.get("root_path", "").rstrip("/")
+        ui = get_swagger_ui_html(openapi_url=root + app.openapi_url, title="vibetime API · AI coding time and tokens",
+                                 oauth2_redirect_url=root + app.swagger_ui_oauth2_redirect_url,
+                                 swagger_favicon_url="/assets/favicon.ico")
+        head = '<meta name="description" content="Use the vibetime API to track AI coding time, token usage and sessions by project. Explore examples and test requests in Swagger UI.">'
+        if origin:
+            head += f'<link rel="canonical" href="{escape(origin)}/docs">'
+        head += '<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"vibetime API guide","inLanguage":"en"}</script>'
+        guide = """<header style="max-width:920px;margin:2rem auto;padding:0 20px;font:16px/1.55 system-ui">
+        <a href="/">vibetime</a> · <a href="/openapi.json">OpenAPI JSON</a> · <a href="#swagger-ui">Swagger UI</a>
+        <h1>vibetime API guide</h1>
+        <p>Track active time and token usage across AI coding agents and projects.
+        To check the server without an account, open <a href="/api/v1/health">GET /api/v1/health</a>.</p>
+        <p>For personal reports, send your API key in the <code>X-API-Key</code> header.
+        Start with <code>GET /api/v1/stats/today</code> for a daily summary.
+        Use <code>GET /api/v1/sessions</code> to inspect individual sessions.</p>
+        <p>Two agents working from 10:00 to 10:20 and 10:10 to 10:30 contribute 30 minutes
+        of active time. The ten overlapping minutes count once. Token usage depends on what each agent reports.</p>
+        </header>"""
+        html = ui.body.decode().replace("</head>", head + "</head>").replace("<body>", "<body>" + guide)
+        return Response(html, media_type="text/html")
+
     app.add_middleware(GZipMiddleware, minimum_size=1024)
     app.add_middleware(AssetCache)
 
@@ -546,6 +591,22 @@ def create_app(cfg: Config | None = None) -> FastAPI:
     site = Path(__file__).resolve().parent.parent / "site"
     if (site / "index.html").is_file():
         app.mount("/assets", StaticFiles(directory=site / "assets"), name="assets")
+        public_meta = ""
+        if origin:
+            org = {"@type": "Organization", "name": "vibetime", "url": origin + "/",
+                   "@id": origin + "/#organization", "sameAs": ["https://github.com/gemeguardian/vibetime"]}
+            product = {"@type": "SoftwareApplication", "name": "vibetime", "url": origin + "/",
+                       "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS, Windows",
+                       "description": "Track AI coding agents’ active time and token usage by project.",
+                       "publisher": {"@id": org["@id"]}}
+            schema = json.dumps({"@context": "https://schema.org", "@graph": [org, product]}).replace("<", "&lt;")
+            public_meta = f"""<link rel="canonical" href="{escape(origin)}/">
+  <meta property="og:url" content="{escape(origin)}/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="{escape(origin)}/assets/icon-512.png">
+  <meta property="og:image:alt" content="vibetime">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{schema}</script>"""
         pages: dict[str, tuple[float, str]] = {}
 
         def page(name: str) -> Response:
@@ -553,7 +614,7 @@ def create_app(cfg: Config | None = None) -> FastAPI:
             mtime = max(f.stat().st_mtime for f in (path, *(site / "assets").iterdir()))
             cached = pages.get(name)
             if not cached or cached[0] != mtime:
-                pages[name] = (mtime, render_page(site, path.read_text(), f"{__version__}-{int(mtime)}"))
+                pages[name] = (mtime, render_page(site, path.read_text().replace("<!-- public-meta -->", public_meta), f"{__version__}-{int(mtime)}"))
             return Response(pages[name][1], media_type="text/html; charset=utf-8",
                             headers={"Cache-Control": "no-cache"})
 

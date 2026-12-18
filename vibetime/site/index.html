@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="/assets/landing.css?v=__V__">
   <script>try{var t=localStorage.getItem("vt-theme")||"auto";if(t==="auto")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t}catch(e){}</script>
   <script type="module" src="/assets/landing.js?v=__V__"></script>
+  <!-- public-meta -->
 </head>
 <body class="landing">
 <a class="skip-link" href="#main" data-en="Skip to content">Перейти к содержимому</a>
@@ -139,6 +140,10 @@
   <section class="section split" id="faq" aria-labelledby="faq-title">
     <h2 class="h2" id="faq-title" data-en="FAQ">Частые вопросы</h2>
     <div class="faq">
+      <details>
+        <summary data-en="How do I compare AI coding time and tokens across projects?&lt;span data-i=&quot;plus&quot;&gt;&lt;/span&gt;">Как сравнить время работы ИИ и расход токенов по проектам?<span data-i="plus"></span></summary>
+        <p data-en="Pick a date range in the vibetime dashboard and compare projects over the same period. If Codex and Claude Code each work for 20 minutes with a 10-minute overlap, the total is 30 active minutes. Token counts come from each agent that reports usage.">Выбери период в дашборде vibetime и сравни проекты за одни и те же даты. Если Codex и Claude Code работали по 20 минут, из них 10 одновременно, в сумме получится 30 минут активности. Расход токенов учитывается по данным каждого агента, который их передаёт.</p>
+      </details>
       <details id="privacy-help">
         <summary data-en="What exactly is sent to the server?&lt;span data-i=&quot;plus&quot;&gt;&lt;/span&gt;">Что именно уходит на сервер?<span data-i="plus"></span></summary>
         <p data-en="Only metadata: event times, agent, model, project, language, file path, tool name, commands, tokens and a short session title. File contents, diffs and model replies aren’t uploaded. File names, commands and titles can be turned off in the client config.">Только метаданные: время событий, агент, модель, проект, язык, путь к файлу, имя инструмента, команды, токены и короткое название сессии. Содержимое файлов, диффы и ответы модели не отправляются. Имена файлов, команды и заголовки можно выключить в конфиге клиента.</p>
